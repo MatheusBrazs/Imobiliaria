@@ -37,6 +37,10 @@ public class ApplicationDbContext : DbContext
             entity.Property(c => c.Email)
                 .IsRequired()
                 .HasMaxLength(150);
+
+            entity.Property(c => c.Cpf)
+                .IsRequired()
+                .HasMaxLength(11);
         });
 
         // Apartamento
@@ -63,6 +67,32 @@ public class ApplicationDbContext : DbContext
                     v => (StatusApartamento)Enum.Parse(typeof(StatusApartamento), v))
                 .HasDefaultValue(StatusApartamento.Disponivel);
         });
+
+        // Seed inicial de Apartamentos
+        modelBuilder.Entity<Apartamento>().HasData(
+            new Apartamento
+            {
+                Id = Guid.NewGuid(),
+                Numero = 101,
+                Bloco = "A",
+                Status = StatusApartamento.Disponivel
+            },
+            new Apartamento
+            {
+                Id = Guid.NewGuid(),
+                Numero = 202,
+                Bloco = "A",
+                Status = StatusApartamento.Reservado
+            },
+            new Apartamento
+            {
+                Id = Guid.NewGuid(),
+                Numero = 301,
+                Bloco = "B",
+                Status = StatusApartamento.Vendido
+
+            }
+        );
 
         // Reserva
         modelBuilder.Entity<Reserva>(entity =>

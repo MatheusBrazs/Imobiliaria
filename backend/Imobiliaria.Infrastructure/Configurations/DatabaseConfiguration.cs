@@ -12,7 +12,7 @@ public static class DatabaseBootstrap
     public static IServiceCollection ConfigureDatabases(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDbContextPool<ApplicationDbContext>(options =>
-            options.UseNpgsql(
+            options.UseSqlServer(
                 configuration.GetConnectionString("Default"),
                 b => b.MigrationsAssembly("Imobiliaria.Infrastructure")
             ));

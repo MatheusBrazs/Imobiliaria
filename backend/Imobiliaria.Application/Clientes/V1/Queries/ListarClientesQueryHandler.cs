@@ -31,7 +31,7 @@ public class ListarClientesQueryHandler : HandlerBase<ListarClientesQuery>
         {
             PaginacaoData = clientes
                     .PaginacaoData
-                    .Select(x => new ListarClientesQueryResponse(x.Id, x.Nome, x.Email))
+                    .Select(x => new ListarClientesQueryResponse(x.Id, x.Nome, x.Email, x.Cpf))
         };
 
         return Result;

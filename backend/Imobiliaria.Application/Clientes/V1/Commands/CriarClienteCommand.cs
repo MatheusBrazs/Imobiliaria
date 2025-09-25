@@ -7,4 +7,5 @@ public class CriarClienteCommand : CommandBase<CriarClienteCommand>
 {
     public string Nome { get; }
     public string Email { get; }
+    public string Cpf { get; }
 }
