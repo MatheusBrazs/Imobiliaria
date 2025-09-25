@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
@@ -13,7 +13,7 @@
 		<PackageReference Include="Refit" Version="8.0.0" />
 	  </ItemGroup>
 	<ItemGroup>
-		<ProjectReference Include="..\Imobiliaria.Data\Imobiliaria.Data.csproj" />
+		<ProjectReference Include="..\Imobiliaria.Infrastructure\Imobiliaria.Infrastructure.csproj" />
 		<ProjectReference Include="..\Imobiliaria.Domain\Imobiliaria.Domain.csproj" />
 	  </ItemGroup>
 	<ItemGroup>

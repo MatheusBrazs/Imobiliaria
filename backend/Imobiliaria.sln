@@ -15,7 +15,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{D495AF4D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imobiliaria.Bootstrap", "Imobiliaria.Bootstrap\Imobiliaria.Bootstrap.csproj", "{0A3F7BB0-2C6D-4827-878B-55027D0CCE0F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imobiliaria.Data", "Imobiliaria.Data\Imobiliaria.Data.csproj", "{A40A9457-229D-4078-B6BF-A8C96FCD1766}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imobiliaria.Infrastructure", "Imobiliaria.Infrastructure\Imobiliaria.Infrastructure.csproj", "{A40A9457-229D-4078-B6BF-A8C96FCD1766}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Imobiliaria.CrossCutting", "Imobiliaria.CrossCutting\Imobiliaria.CrossCutting.csproj", "{A101611A-2773-4BE2-B495-993CAC7C6E5E}"
 EndProject
