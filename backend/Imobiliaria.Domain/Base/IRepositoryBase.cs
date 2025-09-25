@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Template.Domain.Base
+namespace Imobiliaria.Domain.Base
 {
     public interface IRepositoryBase<TEntity> : IDisposable where TEntity : EntityBase<TEntity>
     {

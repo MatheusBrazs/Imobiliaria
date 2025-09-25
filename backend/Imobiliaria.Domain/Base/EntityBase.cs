@@ -1,4 +1,4 @@
-namespace Template.Domain.Base
+namespace Imobiliaria.Domain.Base
 {
     public abstract class EntityBase<TEntity> where TEntity : class
     {

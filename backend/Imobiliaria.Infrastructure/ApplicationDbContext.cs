@@ -1,4 +1,7 @@
-using Imobiliaria.Domain.Entities;
+using Imobiliaria.Domain.Entities.Apartamentos;
+using Imobiliaria.Domain.Entities.Clientes;
+using Imobiliaria.Domain.Entities.Reservas;
+using Imobiliaria.Domain.Entities.Vendas;
 using Microsoft.EntityFrameworkCore;
 
 namespace Imobiliaria.Infrastructure;
@@ -19,25 +22,61 @@ public class ApplicationDbContext : DbContext
         // Cliente
         modelBuilder.Entity<Cliente>(entity =>
         {
+            entity.ToTable("Clientes");
+
             entity.HasKey(c => c.Id);
-            entity.Property(c => c.Nome).IsRequired().HasMaxLength(150);
-            entity.Property(c => c.Email).IsRequired().HasMaxLength(150);
+
+            entity.Property(e => e.Id)
+                .IsRequired()
+                .ValueGeneratedNever();
+
+            entity.Property(c => c.Nome)
+                .IsRequired()
+                .HasMaxLength(120);
+
+            entity.Property(c => c.Email)
+                .IsRequired()
+                .HasMaxLength(150);
         });
 
         // Apartamento
         modelBuilder.Entity<Apartamento>(entity =>
         {
+            entity.ToTable("Apartamentos");
+
             entity.HasKey(a => a.Id);
-            entity.Property(a => a.Numero).IsRequired().HasMaxLength(20);
-            entity.Property(a => a.Bloco).IsRequired().HasMaxLength(20);
-            entity.Property(a => a.Status).IsRequired().HasMaxLength(20);
+
+            entity.Property(e => e.Id)
+                .IsRequired()
+                .ValueGeneratedNever();
+
+            entity.Property(a => a.Numero)
+                .IsRequired();
+
+            entity.Property(a => a.Bloco)
+                .IsRequired()
+                .HasMaxLength(10);
+
+            entity.Property(a => a.Status)
+                .HasConversion(
+                    v => v.ToString(),
+                    v => (StatusApartamento)Enum.Parse(typeof(StatusApartamento), v))
+                .HasDefaultValue(StatusApartamento.Disponivel);
         });
 
         // Reserva
         modelBuilder.Entity<Reserva>(entity =>
         {
+            entity.ToTable("Reservas");
+
             entity.HasKey(r => r.Id);
-            entity.Property(r => r.Status).IsRequired().HasMaxLength(20);
+
+            entity.Property(e => e.Id)
+                .IsRequired()
+                .ValueGeneratedNever();
+
+            entity.Property(e => e.DataReserva)
+                .HasDefaultValue(DateTime.Now);
 
             entity.HasOne(r => r.Cliente)
                 .WithMany(c => c.Reservas)
@@ -51,8 +90,20 @@ public class ApplicationDbContext : DbContext
         // Venda
         modelBuilder.Entity<Venda>(entity =>
         {
+            entity.ToTable("Vendas");
+
             entity.HasKey(v => v.Id);
-            entity.Property(v => v.Valor).IsRequired().HasColumnType("decimal(18,2)");
+
+            entity.Property(e => e.Id)
+                .IsRequired()
+                .ValueGeneratedNever();
+
+            entity.Property(v => v.Valor)
+                .IsRequired()
+                .HasColumnType("decimal(18,2)");
+
+            entity.Property(e => e.DataVenda)
+                .HasDefaultValue(DateTime.Now);
 
             entity.HasOne(v => v.Cliente)
                 .WithMany(c => c.Vendas)

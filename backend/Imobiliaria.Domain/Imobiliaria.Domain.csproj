@@ -6,7 +6,4 @@
 		<NoWarn>$(NoWarn);1591;IDE0072</NoWarn>
 		<RootNamespace>Imobiliaria.Domain</RootNamespace>
 	</PropertyGroup>
-	<ItemGroup>
-	  <ProjectReference Include="..\Imobiliaria.CrossCutting\Imobiliaria.CrossCutting.csproj" />
-	</ItemGroup>
 </Project>

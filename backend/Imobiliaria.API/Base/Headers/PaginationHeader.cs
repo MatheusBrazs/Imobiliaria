@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace Template.API.Base.Headers;
+namespace Imobiliaria.API.Base.Headers;
 
 public class PaginationHeader
 {

@@ -1,4 +1,4 @@
-namespace Template.Domain.Base
+namespace Imobiliaria.Domain.Base
 {
     public interface IUnitOfWork
     {

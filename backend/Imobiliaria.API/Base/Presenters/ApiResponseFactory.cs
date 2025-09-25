@@ -1,8 +1,8 @@
 using System.Net;
+using Imobiliaria.Application.Base;
 using Microsoft.AspNetCore.Mvc;
-using Template.Application.Base;
 
-namespace Template.API.Base.Presenters;
+namespace Imobiliaria.API.Base.Presenters;
 
 public static class ApiResponseFactory
 {
@@ -40,7 +40,7 @@ public static class ApiResponseFactory
                 }
             };
         }
-        
+
         return statusCode switch
         {
             HttpStatusCode.OK => new OkObjectResult(result.Data),
@@ -59,14 +59,14 @@ public static class ApiResponseFactory
             Title = GetTitle(result.StatusCode ?? StatusCodes.Status400BadRequest),
             Detail = "One or more validation errors occurred"
         };
-        
+
         foreach (var error in result.Errors)
         {
             var key = error.Property;
-            var value = string.IsNullOrWhiteSpace(error.ErrorCode) 
-                ? $"{error.Message}" 
+            var value = string.IsNullOrWhiteSpace(error.ErrorCode)
+                ? $"{error.Message}"
                 : $"{error.ErrorCode}: {error.Message}";
-            
+
             if (problemDetails.Errors.ContainsKey(key))
             {
                 var existingValues = problemDetails.Errors[key].ToList();

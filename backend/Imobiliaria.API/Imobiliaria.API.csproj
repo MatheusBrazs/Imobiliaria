@@ -18,7 +18,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\Imobiliaria.Bootstrap\Imobiliaria.Bootstrap.csproj" />
+    <ProjectReference Include="..\Imobiliaria.Infrastructure\Imobiliaria.Infrastructure.csproj" />
   </ItemGroup>
   
   </Project>

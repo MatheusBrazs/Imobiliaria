@@ -1,9 +1,10 @@
 using System.Diagnostics.CodeAnalysis;
+using Imobiliaria.Domain.AggregatesModel.ValueAggreate;
+using Imobiliaria.Domain.Entities.Apartamentos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Template.Domain.AggregatesModel.ValueAggreate;
 
-namespace Template.Data.Configuration.Mappings;
+namespace Imobiliaria.Infrastructure.Configuration.Mappings;
 
 [ExcludeFromCodeCoverage]
 public class ValueMap : IEntityTypeConfiguration<Value>
@@ -16,7 +17,7 @@ public class ValueMap : IEntityTypeConfiguration<Value>
         builder.ToTable("Value");
 
         builder.HasKey(e => e.Id);
-        
+
         builder.Property(e => e.Id)
             .IsRequired()
             .HasColumnName("Id")
@@ -37,8 +38,8 @@ public class ValueMap : IEntityTypeConfiguration<Value>
             .HasColumnName("Status")
             .HasConversion(
                 v => v.ToString(),
-                v => (Status)Enum.Parse(typeof(Status), v))
-            .HasDefaultValue(Status.Active);
+                v => (StatusApartamento)Enum.Parse(typeof(StatusApartamento), v))
+            .HasDefaultValue(StatusApartamento.Disponivel);
 
         builder.Property(e => e.Timestamp)
             .HasColumnName("Timestamp")

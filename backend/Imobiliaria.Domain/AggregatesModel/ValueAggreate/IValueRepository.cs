@@ -1,7 +1,7 @@
+using Imobiliaria.Domain.Base;
 using System.Linq.Expressions;
-using Template.Domain.Base;
 
-namespace Template.Domain.AggregatesModel.ValueAggreate
+namespace Imobiliaria.Domain.AggregatesModel.ValueAggreate
 {
     public interface IValueRepository : IRepositoryBase<Value>
     {
@@ -9,7 +9,7 @@ namespace Template.Domain.AggregatesModel.ValueAggreate
         Task<Value> GetValueByIdAsync(Guid id);
         Task<IEnumerable<Value>> GetValuesAsync(string code, string description);
 
-        Task<Paginate<Value>> GetValuePaginated(IEnumerable<Expression<Func<Value, bool>>> predicates,
-                                                Paginate<Value> paginate);
+        Task<Paginacao<Value>> GetValuePaginated(IEnumerable<Expression<Func<Value, bool>>> predicates,
+                                                Paginacao<Value> paginate);
     }
 }

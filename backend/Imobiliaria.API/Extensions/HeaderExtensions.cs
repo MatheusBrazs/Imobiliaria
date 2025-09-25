@@ -1,17 +1,17 @@
+using Imobiliaria.Domain.Base;
 using System.Globalization;
-using Template.Domain.Base;
 
-namespace Template.API.Extensions;
+namespace Imobiliaria.API.Extensions;
 
 public static class HeaderExtensions
 {
-    public static void AddPaginationData<T>(this IHeaderDictionary input, Paginate<T> paginate)
+    public static void AddPaginationData<T>(this IHeaderDictionary input, Paginacao<T> paginate)
         where T : class
     {
-        input.Add("x-page-size", paginate.PageSize.ToString(CultureInfo.InvariantCulture));
-        input.Add("x-page-number", paginate.PageNumber.ToString(CultureInfo.InvariantCulture));
-        input.Add("x-total-page", paginate.TotalPage.ToString(CultureInfo.InvariantCulture));
-        input.Add("x-total-count", paginate.TotalCount.ToString(CultureInfo.InvariantCulture));
+        input.Add("x-page-size", paginate.TamanhoPagina.ToString(CultureInfo.InvariantCulture));
+        input.Add("x-page-number", paginate.NumeroPagina.ToString(CultureInfo.InvariantCulture));
+        input.Add("x-total-page", paginate.TotalPaginas.ToString(CultureInfo.InvariantCulture));
+        input.Add("x-total-count", paginate.TotalItens.ToString(CultureInfo.InvariantCulture));
     }
 }
 
