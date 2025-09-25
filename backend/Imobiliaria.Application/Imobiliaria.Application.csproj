@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591;IDE0072</NoWarn>
+		<RootNamespace>Imobiliaria.Application</RootNamespace>
+	</PropertyGroup>
+	  <ItemGroup>
+		<PackageReference Include="FluentValidation" Version="12.0.0" />
+		<PackageReference Include="MediatR" Version="12.5.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.4" />
+		<PackageReference Include="Refit" Version="8.0.0" />
+	  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Imobiliaria.Data\Imobiliaria.Data.csproj" />
+		<ProjectReference Include="..\Imobiliaria.Domain\Imobiliaria.Domain.csproj" />
+	  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+	</ItemGroup>
+</Project>
