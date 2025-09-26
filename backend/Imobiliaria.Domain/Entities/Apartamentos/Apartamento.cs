@@ -10,8 +10,8 @@ public class Apartamento : EntityBase<Apartamento>
     public string Bloco { get; private set; }
     public StatusApartamento Status { get; private set; } = StatusApartamento.Disponivel;
 
-    public ICollection<Reserva> Reservas { get; } = new List<Reserva>();
-    public ICollection<Venda> Vendas { get; } = new List<Venda>();
+    public ICollection<Reserva> Reservas { get; private set; } = new List<Reserva>();
+    public ICollection<Venda> Vendas { get; private set; } = new List<Venda>();
 
     public Apartamento(int numero, string bloco)
     {

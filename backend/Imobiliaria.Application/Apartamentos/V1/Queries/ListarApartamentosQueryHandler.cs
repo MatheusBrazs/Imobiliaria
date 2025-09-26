@@ -37,18 +37,18 @@ public class ListarApartamentosQueryHandler : HandlerBase<ListarApartamentosQuer
         return Result;
     }
 
-    private static IEnumerable<Expression<Func<Apartamento, bool>>> EvaluateConditions(ListarApartamentosQuery request)
+    private static IEnumerable<Expression<Func<Apartamento, bool>>> EvaluateConditions(ListarApartamentosQuery query)
     {
         var predicates = new List<Expression<Func<Apartamento, bool>>>();
 
-        if (request.Numero.HasValue)
-            predicates.Add(x => request.Numero == x.Numero);
+        if (query.Numero.HasValue)
+            predicates.Add(x => query.Numero == x.Numero);
 
-        if (!string.IsNullOrEmpty(request.Bloco))
-            predicates.Add(x => request.Bloco == x.Bloco);
+        if (!string.IsNullOrEmpty(query.Bloco))
+            predicates.Add(x => query.Bloco == x.Bloco);
 
-        if (request.Status.HasValue)
-            predicates.Add(x => request.Status == x.Status);
+        if (query.Status.HasValue)
+            predicates.Add(x => query.Status == x.Status);
 
         return predicates.ToArray();
     }

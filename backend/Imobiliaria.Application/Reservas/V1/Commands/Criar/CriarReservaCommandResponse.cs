@@ -1,4 +1,4 @@
-﻿namespace Imobiliaria.Application.Reservas.V1.Commands
+﻿namespace Imobiliaria.Application.Reservas.V1.Commands.Criar
 {
     public class CriarReservaCommandResponse
     {

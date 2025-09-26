@@ -71,4 +71,14 @@ public static class ErrorCatalog
 
         #endregion Command
     }
+
+    public static class Reserva
+    {
+        #region Obter
+
+        public static ErrorCatalogEntry IdNaoEncontrado =>
+            ("RESERVA-OBTER-01", "[id] não encontrado");
+
+        #endregion Obter
+    }
 }

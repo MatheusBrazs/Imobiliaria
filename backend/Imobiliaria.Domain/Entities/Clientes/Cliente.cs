@@ -10,6 +10,9 @@ public class Cliente : EntityBase<Cliente>
     public string Email { get; private set; }
     public string Cpf { get; private set; }
 
+    public ICollection<Reserva> Reservas { get; private set; } = new List<Reserva>();
+    public ICollection<Venda> Vendas { get; private set; } = new List<Venda>();
+
     public Cliente(string nome, string email, string cpf)
     {
         Nome = nome;
@@ -22,7 +25,4 @@ public class Cliente : EntityBase<Cliente>
         Nome = nome;
         Email = email;
     }
-
-    public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
-    public ICollection<Venda> Vendas { get; set; } = new List<Venda>();
 }

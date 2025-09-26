@@ -96,7 +96,7 @@ public class ClientesController : ControllerBase
     [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
-    public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id, [FromBody] AtualizarClienteRequest request)
+    public async Task<IActionResult> Atualizar([FromRoute] Guid id, [FromBody] AtualizarClienteRequest request)
     {
         var result = await _mediator.Send(new AtualizarClienteCommand(id, request.Nome, request.Email));
         var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
@@ -118,7 +118,7 @@ public class ClientesController : ControllerBase
     [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
-    public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id)
+    public async Task<IActionResult> Deletar([FromRoute] Guid id)
     {
         var result = await _mediator.Send(new DeletarApartamentoCommand(id));
         var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);

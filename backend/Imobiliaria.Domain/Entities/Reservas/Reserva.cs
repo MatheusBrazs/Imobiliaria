@@ -6,10 +6,16 @@ namespace Imobiliaria.Domain.Entities.Reservas;
 
 public class Reserva : EntityBase<Reserva>
 {
-    public Guid ClienteId { get; set; }
-    public Guid ApartamentoId { get; set; }
-    public DateTime DataReserva { get; set; }
+    public Guid ClienteId { get; private set; }
+    public Guid ApartamentoId { get; private set; }
+    public DateTime DataReserva { get; private set; } = DateTime.Now;
 
-    public Cliente Cliente { get; set; } = null!;
-    public Apartamento Apartamento { get; set; } = null!;
+    public Reserva(Guid clienteId, Guid apartamentoId)
+    {
+        ClienteId = clienteId;
+        ApartamentoId = apartamentoId;
+    }
+
+    public Cliente Cliente { get; private set; }
+    public Apartamento Apartamento { get; private set; }
 }

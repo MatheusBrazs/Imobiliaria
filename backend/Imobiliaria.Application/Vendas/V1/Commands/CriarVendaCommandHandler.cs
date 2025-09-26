@@ -1,5 +1,4 @@
 ﻿using Imobiliaria.Application.Base;
-using Imobiliaria.Application.Clientes.V1.Commands;
 using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Apartamentos;
 using Imobiliaria.Domain.Entities.Reservas;

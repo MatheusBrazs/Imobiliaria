@@ -37,15 +37,15 @@ public class ListarClientesQueryHandler : HandlerBase<ListarClientesQuery>
         return Result;
     }
 
-    private static IEnumerable<Expression<Func<Cliente, bool>>> EvaluateConditions(ListarClientesQuery request)
+    private static IEnumerable<Expression<Func<Cliente, bool>>> EvaluateConditions(ListarClientesQuery query)
     {
         var predicates = new List<Expression<Func<Cliente, bool>>>();
 
-        if (!string.IsNullOrEmpty(request.Cpf))
-            predicates.Add(x => request.Cpf == x.Cpf);
+        if (!string.IsNullOrEmpty(query.Cpf))
+            predicates.Add(x => query.Cpf == x.Cpf);
 
-        if (!string.IsNullOrEmpty(request.Email))
-            predicates.Add(x => request.Email == x.Email);
+        if (!string.IsNullOrEmpty(query.Email))
+            predicates.Add(x => query.Email == x.Email);
 
         return predicates.ToArray();
     }
