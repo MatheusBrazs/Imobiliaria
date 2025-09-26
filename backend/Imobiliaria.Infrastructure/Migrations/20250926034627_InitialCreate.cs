@@ -20,7 +20,8 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Numero = table.Column<int>(type: "int", nullable: false),
                     Bloco = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
-                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Timestamp = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -34,7 +35,8 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Nome = table.Column<string>(type: "nvarchar(120)", maxLength: 120, nullable: false),
                     Email = table.Column<string>(type: "nvarchar(150)", maxLength: 150, nullable: false),
-                    Cpf = table.Column<string>(type: "nvarchar(11)", maxLength: 11, nullable: false)
+                    Cpf = table.Column<string>(type: "nvarchar(11)", maxLength: 11, nullable: false),
+                    Timestamp = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -48,7 +50,8 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ClienteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ApartamentoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DataReserva = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    DataReserva = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    Timestamp = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -75,7 +78,8 @@ namespace Imobiliaria.Infrastructure.Migrations
                     ClienteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ApartamentoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     DataVenda = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    Valor = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
+                    Valor = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Timestamp = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -96,12 +100,12 @@ namespace Imobiliaria.Infrastructure.Migrations
 
             migrationBuilder.InsertData(
                 table: "Apartamentos",
-                columns: new[] { "Id", "Bloco", "Numero", "Status" },
+                columns: new[] { "Id", "Bloco", "Numero", "Status", "Timestamp" },
                 values: new object[,]
                 {
-                    { new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"), "A", 101, "Disponivel" },
-                    { new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"), "A", 202, "Reservado" },
-                    { new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"), "B", 301, "Vendido" }
+                    { new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"), "A", 101, "Disponivel", new DateTime(2025, 9, 26, 0, 46, 24, 671, DateTimeKind.Local).AddTicks(4810) },
+                    { new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"), "A", 202, "Reservado", new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4628) },
+                    { new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"), "B", 301, "Vendido", new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4650) }
                 });
 
             migrationBuilder.CreateIndex(

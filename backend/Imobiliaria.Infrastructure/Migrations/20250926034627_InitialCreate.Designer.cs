@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Imobiliaria.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250926010429_InitialCreate")]
+    [Migration("20250926034627_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -42,6 +42,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.ToTable("Apartamentos", (string)null);
@@ -52,21 +55,24 @@ namespace Imobiliaria.Infrastructure.Migrations
                             Id = new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
                             Bloco = "A",
                             Numero = 101,
-                            Status = "Disponivel"
+                            Status = "Disponivel",
+                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 671, DateTimeKind.Local).AddTicks(4810)
                         },
                         new
                         {
                             Id = new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
                             Bloco = "A",
                             Numero = 202,
-                            Status = "Reservado"
+                            Status = "Reservado",
+                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4628)
                         },
                         new
                         {
                             Id = new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
                             Bloco = "B",
                             Numero = 301,
-                            Status = "Vendido"
+                            Status = "Vendido",
+                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4650)
                         });
                 });
 
@@ -90,6 +96,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .HasMaxLength(120)
                         .HasColumnType("nvarchar(120)");
 
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.ToTable("Clientes", (string)null);
@@ -107,6 +116,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("DataReserva")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Timestamp")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
@@ -130,6 +142,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("DataVenda")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("Timestamp")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Valor")

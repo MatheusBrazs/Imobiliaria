@@ -42,12 +42,7 @@ public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
             return Result;
         }
 
-        var venda = new Venda
-        {
-            ClienteId = reserva.ClienteId,
-            ApartamentoId = reserva.ApartamentoId,
-            Valor = command.Valor
-        };
+        var venda = new Venda(reserva.ClienteId, reserva.ApartamentoId, command.Valor);
         await _vendaRepository.AddAsync(venda);
 
         var apartamento = await _apartamentoRepository.FindAsync(reserva.ApartamentoId);

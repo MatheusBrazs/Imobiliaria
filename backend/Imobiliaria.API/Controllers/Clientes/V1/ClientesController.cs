@@ -1,8 +1,8 @@
 ﻿using Asp.Versioning;
 using Imobiliaria.API.Base.Presenters;
 using Imobiliaria.API.Extensions;
-using Imobiliaria.Application.Apartamentos.V1.Commands.Atualizar;
 using Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
+using Imobiliaria.Application.Clientes.V1.Commands.Atualizar;
 using Imobiliaria.Application.Clientes.V1.Commands.Criar;
 using Imobiliaria.Application.Clientes.V1.Queries;
 using Imobiliaria.Domain.Base;
