@@ -1,0 +1,32 @@
+services:
+  # Banco de dados SQL Server
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: imobiliaria-sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong!Passw0rd
+    ports:
+      - "1433:1433"
+    networks:
+      - imobiliaria-net
+
+  # Backend - API .NET
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: imobiliaria-api
+    ports:
+      - "5000:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Server=sqlserver,1433;Database=ImobiliariaDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True
+    networks:
+      - imobiliaria-net
+
+networks:
+  imobiliaria-net:
+    driver: bridge

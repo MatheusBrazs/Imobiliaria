@@ -1,0 +1,55 @@
+﻿using Imobiliaria.Application.Base;
+using Imobiliaria.Domain.Base;
+using Imobiliaria.Domain.Entities.Apartamentos;
+using System.Linq.Expressions;
+
+namespace Imobiliaria.Application.Apartamentos.V1.Queries;
+
+public class ListarApartamentosQueryHandler : HandlerBase<ListarApartamentosQuery>
+{
+    private readonly IApartamentoRepository _apartamentoRepository;
+
+    public ListarApartamentosQueryHandler(IApartamentoRepository apartamentoRepository)
+    {
+        _apartamentoRepository = apartamentoRepository;
+    }
+
+    public override async Task<Result> Handle(ListarApartamentosQuery query, CancellationToken cancellationToken)
+    {
+        var requestPaginated = new Paginacao<Apartamento>()
+        {
+            TamanhoPagina = query.TamanhoPagina,
+            NumeroPagina = query.NumeroPagina
+        };
+
+        var apartamentos = await _apartamentoRepository.GetApartamentoPaginated(EvaluateConditions(query), requestPaginated);
+
+        Result.Data = new Paginacao<ListarApartamentosQueryResponse>(apartamentos.TamanhoPagina,
+            apartamentos.NumeroPagina,
+            apartamentos.TotalItens,
+            apartamentos.TotalPaginas)
+        {
+            PaginacaoData = apartamentos
+                    .PaginacaoData
+                    .Select(x => new ListarApartamentosQueryResponse(x.Id, x.Numero, x.Bloco, x.Status))
+        };
+
+        return Result;
+    }
+
+    private static IEnumerable<Expression<Func<Apartamento, bool>>> EvaluateConditions(ListarApartamentosQuery query)
+    {
+        var predicates = new List<Expression<Func<Apartamento, bool>>>();
+
+        if (query.Numero.HasValue)
+            predicates.Add(x => query.Numero == x.Numero);
+
+        if (!string.IsNullOrEmpty(query.Bloco))
+            predicates.Add(x => query.Bloco == x.Bloco);
+
+        if (query.Status.HasValue)
+            predicates.Add(x => query.Status == x.Status);
+
+        return predicates.ToArray();
+    }
+}
