@@ -27,7 +27,7 @@ public class CriarClienteCommandHandler : HandlerBase<CriarClienteCommand>
         var clienteExiste = await _clienteRepository.IsCpflDuplicate(command.Cpf);
         if (clienteExiste)
         {
-            Result.AddError(ErrorCatalog.Cliente.CpfJaCadastrado, StatusCodes.Status400BadRequest);
+            Result.AddError(ErrorCatalog.Cliente.CpfJaCadastrado, StatusCodes.Status400BadRequest, "cpf");
 
             return Result;
         }

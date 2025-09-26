@@ -1,9 +1,9 @@
 ﻿using Asp.Versioning;
 using Imobiliaria.API.Base.Presenters;
 using Imobiliaria.API.Extensions;
-using Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
 using Imobiliaria.Application.Clientes.V1.Commands.Atualizar;
 using Imobiliaria.Application.Clientes.V1.Commands.Criar;
+using Imobiliaria.Application.Clientes.V1.Commands.Deletar;
 using Imobiliaria.Application.Clientes.V1.Queries;
 using Imobiliaria.Domain.Base;
 using MediatR;
@@ -120,7 +120,7 @@ public class ClientesController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> Deletar([FromRoute] Guid id)
     {
-        var result = await _mediator.Send(new DeletarApartamentoCommand(id));
+        var result = await _mediator.Send(new DeletarClienteCommand(id));
         var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
 
         return response;

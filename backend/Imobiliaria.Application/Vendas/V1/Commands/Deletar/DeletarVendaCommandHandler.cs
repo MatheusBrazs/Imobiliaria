@@ -30,7 +30,7 @@ public class DeletarVendaCommandHandler : HandlerBase<DeletarVendaCommand>
         var venda = await _vendaRepository.FindAsync(command.Id);
         if (venda is null)
         {
-            Result.AddError(ErrorCatalog.Venda.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Venda.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }

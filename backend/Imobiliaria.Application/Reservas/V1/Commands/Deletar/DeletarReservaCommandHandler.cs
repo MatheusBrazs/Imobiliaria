@@ -30,7 +30,7 @@ public class DeletarReservaCommandHandler : HandlerBase<DeletarReservaCommand>
         var reserva = await _reservaRepository.FindAsync(command.Id);
         if (reserva is null)
         {
-            Result.AddError(ErrorCatalog.Reserva.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Reserva.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }

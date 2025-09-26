@@ -27,7 +27,7 @@ public class DeletarApartamentoCommandHandler : HandlerBase<DeletarApartamentoCo
         var apartamento = await _apartamentoRepository.FindAsync(command.Id);
         if (apartamento is null)
         {
-            Result.AddError(ErrorCatalog.Apartamento.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Apartamento.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }

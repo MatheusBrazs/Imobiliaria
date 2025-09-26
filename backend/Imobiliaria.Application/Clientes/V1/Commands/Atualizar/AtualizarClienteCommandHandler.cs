@@ -27,7 +27,7 @@ public class AtualizarClienteCommandHandler : HandlerBase<AtualizarClienteComman
         var cliente = await _clienteRepository.FindAsync(command.Id);
         if (cliente is null)
         {
-            Result.AddError(ErrorCatalog.Cliente.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Cliente.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }

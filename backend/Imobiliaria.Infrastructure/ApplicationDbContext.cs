@@ -72,15 +72,18 @@ public class ApplicationDbContext : DbContext
             new Apartamento(new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
                 101,
                 "A",
-                StatusApartamento.Disponivel),
+                StatusApartamento.Disponivel,
+                new DateTime(2025,09,25)),
             new Apartamento(new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
                 202,
                 "A",
-                StatusApartamento.Reservado),
+                StatusApartamento.Reservado,
+                new DateTime(2025, 09, 25)),
             new Apartamento(new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
                 301,
                 "B",
-                StatusApartamento.Vendido)
+                StatusApartamento.Vendido,
+                new DateTime(2025, 09, 25))
         );
 
         // Reserva

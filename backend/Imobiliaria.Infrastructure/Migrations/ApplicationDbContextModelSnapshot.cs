@@ -53,7 +53,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                             Bloco = "A",
                             Numero = 101,
                             Status = "Disponivel",
-                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 671, DateTimeKind.Local).AddTicks(4810)
+                            Timestamp = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
@@ -61,7 +61,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                             Bloco = "A",
                             Numero = 202,
                             Status = "Reservado",
-                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4628)
+                            Timestamp = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         },
                         new
                         {
@@ -69,7 +69,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                             Bloco = "B",
                             Numero = 301,
                             Status = "Vendido",
-                            Timestamp = new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4650)
+                            Timestamp = new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 

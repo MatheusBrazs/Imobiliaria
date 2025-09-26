@@ -45,7 +45,7 @@ public class ReservasController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> Criar([FromBody] ReservaRequest request)
     {
-        var result = await _mediator.Send(new CriarReservaCommand(request.ApartamentoId, request.ClienteId));
+        var result = await _mediator.Send(new CriarReservaCommand(request.ClienteId, request.ApartamentoId));
         return ApiResponseFactory.Cast(result, HttpStatusCode.Created);
     }
 

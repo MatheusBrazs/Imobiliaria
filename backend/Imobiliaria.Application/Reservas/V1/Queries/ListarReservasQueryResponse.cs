@@ -4,12 +4,12 @@ public class ListarReservasQueryResponse
 {
     public Guid Id { get; }
     public Guid ApartamentoId { get; }
-    public string CpfCliente { get; }
+    public Guid ClienteId { get; }
 
-    public ListarReservasQueryResponse(Guid id, Guid apartamentoId, string cpfCliente)
+    public ListarReservasQueryResponse(Guid id, Guid apartamentoId, Guid clienteId)
     {
         Id = id;
         ApartamentoId = apartamentoId;
-        CpfCliente = cpfCliente;
+        ClienteId = clienteId;
     }
 }

@@ -19,11 +19,12 @@ public class Apartamento : EntityBase<Apartamento>
         Bloco = bloco;
     }
 
-    public Apartamento(Guid id, int numero, string bloco, StatusApartamento status)
+    public Apartamento(Guid id, int numero, string bloco, StatusApartamento status, DateTime timestamp)
         :this(numero, bloco)
     {
         Id = id;
         Status = status;
+        Timestamp = timestamp;
     }
 
     public void AtulizarApartamento(int numero, string bloco) 

@@ -31,7 +31,7 @@ public class ListarReservasQueryHandler : HandlerBase<ListarReservasQuery>
         {
             PaginacaoData = reservas
                     .PaginacaoData
-                    .Select(x => new ListarReservasQueryResponse(x.Id, x.ApartamentoId, x.Cliente.Cpf))
+                    .Select(x => new ListarReservasQueryResponse(x.Id, x.ApartamentoId, x.ClienteId))
         };
 
         return Result;

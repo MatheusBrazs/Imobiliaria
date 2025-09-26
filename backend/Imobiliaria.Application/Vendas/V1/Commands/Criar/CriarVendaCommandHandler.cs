@@ -37,7 +37,7 @@ public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
         var reserva = await _reservaRepository.FindAsync(command.ReservaId);
         if (reserva is null)
         {
-            Result.AddError(ErrorCatalog.Reserva.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Reserva.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }

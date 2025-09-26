@@ -15,10 +15,10 @@ public class Result
         _errors = new List<ErrorDetail>();
     }
 
-    public void AddError(ErrorCatalogEntry errorCatalogEntry, int statusCode)
+    public void AddError(ErrorCatalogEntry errorCatalogEntry, int statusCode, string property = null)
     {
         StatusCode = statusCode;
-        _errors.Add(new ErrorDetail(errorCatalogEntry.Code, errorCatalogEntry.Message));
+        _errors.Add(new ErrorDetail(errorCatalogEntry.Code, errorCatalogEntry.Message, property));
     }
 
     public void AddErrors(IEnumerable<ErrorDetail> errorDetails, int statusCode, string property = null)

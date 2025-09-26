@@ -103,9 +103,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                 columns: new[] { "Id", "Bloco", "Numero", "Status", "Timestamp" },
                 values: new object[,]
                 {
-                    { new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"), "A", 101, "Disponivel", new DateTime(2025, 9, 26, 0, 46, 24, 671, DateTimeKind.Local).AddTicks(4810) },
-                    { new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"), "A", 202, "Reservado", new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4628) },
-                    { new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"), "B", 301, "Vendido", new DateTime(2025, 9, 26, 0, 46, 24, 675, DateTimeKind.Local).AddTicks(4650) }
+                    { new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"), "A", 101, "Disponivel", new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                    { new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"), "A", 202, "Reservado", new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                    { new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"), "B", 301, "Vendido", new DateTime(2025, 9, 25, 0, 0, 0, 0, DateTimeKind.Unspecified) }
                 });
 
             migrationBuilder.CreateIndex(

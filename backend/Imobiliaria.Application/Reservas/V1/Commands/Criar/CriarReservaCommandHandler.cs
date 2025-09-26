@@ -38,7 +38,7 @@ public class CriarReservaCommandHandler : HandlerBase<CriarReservaCommand>
         var apartamento = await _apartamentoRepository.FindAsync(command.ApartamentoId);
         if (apartamento is null)
         {
-            Result.AddError(ErrorCatalog.Apartamento.IdNaoEncontrado, StatusCodes.Status404NotFound);
+            Result.AddError(ErrorCatalog.Apartamento.IdNaoEncontrado, StatusCodes.Status404NotFound, "id");
 
             return Result;
         }
