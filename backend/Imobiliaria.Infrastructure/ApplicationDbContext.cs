@@ -69,28 +69,18 @@ public class ApplicationDbContext : DbContext
 
         // Seed inicial de Apartamentos
         modelBuilder.Entity<Apartamento>().HasData(
-            new Apartamento
-            {
-                Id = new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
-                Numero = 101,
-                Bloco = "A",
-                Status = StatusApartamento.Disponivel
-            },
-            new Apartamento
-            {
-                Id = new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
-                Numero = 202,
-                Bloco = "A",
-                Status = StatusApartamento.Reservado
-            },
-            new Apartamento
-            {
-                Id = new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
-                Numero = 301,
-                Bloco = "B",
-                Status = StatusApartamento.Vendido
-
-            }
+            new Apartamento(new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
+                101,
+                "A",
+                StatusApartamento.Disponivel),
+            new Apartamento(new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
+                202,
+                "A",
+                StatusApartamento.Reservado),
+            new Apartamento(new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
+                301,
+                "B",
+                StatusApartamento.Vendido)
         );
 
         // Reserva

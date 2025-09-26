@@ -6,44 +6,30 @@ namespace Imobiliaria.Application.Base.Error;
 public static class ErrorCatalog
 {
     [ExcludeFromCodeCoverage]
-    public static class Value
+    public static class Apartamento
     {
-
         #region Base
 
-        public static ErrorCatalogEntry BaseInvalidRequest =>
-            ("TEMPLATE-STANDAR-01", "Invalid request");
+        public static ErrorCatalogEntry RequestInvalida =>
+            ("TEMPLATE-STANDARD-01", "Request inválida");
 
         #endregion Base
 
-        #region Get
+        #region Obter
 
-        public static ErrorCatalogEntry GetCodeIsNullOrEmpty =>
-            ("TEMPLATE-GET-01", "[code] parameter cant be null or empty");
+        public static ErrorCatalogEntry IdNaoEncontrado =>
+            ("TEMPLATE-GETBYID-01", "[id] não encontrado");
 
-        #endregion Get
+        #endregion Obter
 
-        #region GetById
+        #region Command
 
-        public static ErrorCatalogEntry GetByIdNotFound =>
-            ("TEMPLATE-GETBYID-01", "[id] not found");
+        public static ErrorCatalogEntry NumeroIsNullOrEmpty =>
+            ("TEMPLATE-CREATE-01", "[numero] obrigatório");
 
-        #endregion Get
+        public static ErrorCatalogEntry BlocoIsNullOrEmpty =>
+            ("TEMPLATE-CREATE-02", "[bloco] obrigatório");
 
-        #region Craete
-
-        public static ErrorCatalogEntry CreateCodeIsNullOrEmpty =>
-            ("TEMPLATE-CREATE-01", "[code] parameter cant be null or empty");
-
-        public static ErrorCatalogEntry CreateDescriptionIsNullOrEmpty =>
-            ("TEMPLATE-CREATE-02", "[description] parameter cant be null or empty");
-
-        public static ErrorCatalogEntry CodeCanBeNegativeNumber =>
-            ("TEMPLATE-CREATE-03", "[code] parameter cant be -1");
-
-        public static ErrorCatalogEntry CreateCodeIsDuplicated =>
-            ("TEMPLATE-CREATE-01", "[code] parameter cant be null or empty");
-
-        #endregion Create
+        #endregion Command
     }
 }

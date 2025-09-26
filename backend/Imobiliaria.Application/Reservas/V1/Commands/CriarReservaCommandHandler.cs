@@ -36,7 +36,7 @@ public class CriarReservaCommandHandler : HandlerBase<CriarReservaCommand>
         var reserva = new Reserva { ClienteId = request.ClienteId, ApartamentoId = request.ApartamentoId };
         await _reservaRepository.AddAsync(reserva);
 
-        apartamento.Status = StatusApartamento.Reservado;
+        apartamento.ReservarApartamento();
         await _apartamentoRepository.UpdateAsync(apartamento);
 
         await _unitOfWork.SaveAsync();

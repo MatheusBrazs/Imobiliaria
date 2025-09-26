@@ -18,11 +18,11 @@ public class CriarApartamentoCommandHandler : HandlerBase<CriarApartamentoComman
         _logger = logger;
     }
 
-    public override async Task<Result> Handle(CriarApartamentoCommand request, CancellationToken cancellationToken)
+    public override async Task<Result> Handle(CriarApartamentoCommand command, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Criando apartamento {@Apartamento}", request);
+        _logger.LogInformation("Criando apartamento {@Apartamento}", command);
 
-        var apto = new Apartamento { Numero = request.Numero, Bloco = request.Bloco };
+        var apto = new Apartamento(command.Numero, command.Bloco);
         await _apartamentoRepository.AddAsync(apto);
         await _unitOfWork.SaveAsync();
 

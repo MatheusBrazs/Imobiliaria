@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Imobiliaria.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250925231843_InitialCreate")]
+    [Migration("20250926010429_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />

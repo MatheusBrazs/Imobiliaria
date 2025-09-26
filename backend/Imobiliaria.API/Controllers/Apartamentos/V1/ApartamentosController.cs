@@ -40,9 +40,9 @@ public class ApartamentosController : ControllerBase
     [HttpPost]
     [ProducesResponseType(typeof(CriarApartamentoCommandResponse), (int)HttpStatusCode.Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
-    public async Task<IActionResult> Criar([FromBody] CriarApartamentoRequest request)
+    public async Task<IActionResult> Criar([FromBody] ApartamentoRequest request)
     {
         var result = await _mediator.Send(new CriarApartamentoCommand(request.Numero, request.Bloco));
         return ApiResponseFactory.Cast(result, HttpStatusCode.Created);
@@ -62,7 +62,7 @@ public class ApartamentosController : ControllerBase
     /// <response code="500">Internal Server Errror</response>
     [HttpGet]
     [ProducesResponseType(typeof(ListarApartamentosQueryResponse), (int)HttpStatusCode.OK)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> Listar([FromQuery] int? numero,
         [FromQuery] string bloco,
@@ -82,6 +82,53 @@ public class ApartamentosController : ControllerBase
 
         return response;
     }
+
+    /// <summary>
+    /// Atualizar apartamento
+    /// </summary>
+    /// <param name="id">Identificador apartamento</param>
+    /// <returns></returns>
+    /// <response code="204">Apartamento atualizado</response>
+    /// <response code="400">Bad Request</response>
+    /// <response code="401">Não autorizado</response>
+    /// <response code="500">Internal Server Errror</response>
+    [HttpPut("{id}")]
+    [ProducesResponseType((int)HttpStatusCode.NoContent)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
+    public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id, [FromBody] ApartamentoRequest request)
+    {
+        var command = new AtualizarApartamentoCommand(id, request.Numero, request.Bloco);
+        var result = await _mediator.Send(command);
+        var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
+
+        return response;
+    }
+
+    /// <summary>
+    /// Deletar apartamento
+    /// </summary>
+    /// <param name="id">Identificador apartamento</param>
+    /// <returns></returns>
+    /// <response code="204">Apartamento deletado</response>
+    /// <response code="400">Bad Request</response>
+    /// <response code="401">Não autorizado</response>
+    /// <response code="500">Internal Server Errror</response>
+    [HttpDelete("{id}")]
+    [ProducesResponseType((int)HttpStatusCode.NoContent)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.Unauthorized)]
+    [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
+    public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id)
+    {
+        var command = new DeletarApartamentoCommand(id);
+        var result = await _mediator.Send(command);
+        var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
+
+        return response;
+    }
 }
 
-public record CriarApartamentoRequest(int Numero, string Bloco);
+public record ApartamentoRequest(int Numero, string Bloco);
+

@@ -51,7 +51,7 @@ public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
         var apartamento = await _apartamentoRepository.FindAsync(reserva.ApartamentoId);
         if (apartamento != null)
         {
-            apartamento.Status = StatusApartamento.Vendido;
+            apartamento.VenderApartamento();
             await _apartamentoRepository.UpdateAsync(apartamento);
         }
 
