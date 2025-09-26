@@ -6,11 +6,18 @@ namespace Imobiliaria.Domain.Entities.Vendas;
 
 public class Venda : EntityBase<Venda>
 {
-    public Guid ClienteId { get; set; }
-    public Guid ApartamentoId { get; set; }
-    public DateTime DataVenda { get; set; }
-    public decimal Valor { get; set; }
+    public Guid ClienteId { get; private set; }
+    public Guid ApartamentoId { get; private set; }
+    public DateTime DataVenda { get; private set; } = DateTime.Now;
+    public decimal Valor { get; private set; }
 
-    public Cliente Cliente { get; set; } = null!;
-    public Apartamento Apartamento { get; set; } = null!;
+    public Cliente Cliente { get; private set; }
+    public Apartamento Apartamento { get; private set; }
+
+    public Venda(Guid clienteId, Guid apartamentoId, decimal valor)
+    {
+        ClienteId = clienteId;
+        ApartamentoId = apartamentoId;
+        Valor = valor;
+    }
 }

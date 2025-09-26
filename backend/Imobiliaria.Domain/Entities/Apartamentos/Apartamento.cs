@@ -41,6 +41,11 @@ public class Apartamento : EntityBase<Apartamento>
     {
         Status = StatusApartamento.Vendido;
     }
+
+    public void DisponibilizarApartamento()
+    {
+        Status = StatusApartamento.Disponivel;
+    }
 }
 
 public enum StatusApartamento

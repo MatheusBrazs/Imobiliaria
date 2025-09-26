@@ -6,5 +6,6 @@ namespace Imobiliaria.Domain.Base
         /// Unique identifier of entity
         /// </summary>
         public virtual Guid Id { get; set; } = Guid.CreateVersion7();
+        public DateTime Timestamp { get; set; } = DateTime.Now;
     }
 }

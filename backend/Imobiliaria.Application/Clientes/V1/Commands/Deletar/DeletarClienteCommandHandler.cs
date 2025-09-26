@@ -5,7 +5,7 @@ using Imobiliaria.Domain.Entities.Clientes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
+namespace Imobiliaria.Application.Clientes.V1.Commands.Deletar;
 
 public class DeletarClienteCommandHandler : HandlerBase<DeletarClienteCommand>
 {

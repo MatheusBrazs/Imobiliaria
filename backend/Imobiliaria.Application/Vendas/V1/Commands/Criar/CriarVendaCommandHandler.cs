@@ -1,11 +1,13 @@
 ﻿using Imobiliaria.Application.Base;
+using Imobiliaria.Application.Base.Error;
 using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Apartamentos;
 using Imobiliaria.Domain.Entities.Reservas;
 using Imobiliaria.Domain.Entities.Vendas;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Imobiliaria.Application.Vendas.V1.Commands;
+namespace Imobiliaria.Application.Vendas.V1.Commands.Criar;
 
 public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
 {
@@ -15,10 +17,10 @@ public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
     private readonly IUnitOfWork _unitOfWork;
     private readonly ILogger<CriarVendaCommandHandler> _logger;
 
-    public CriarVendaCommandHandler(IVendaRepository vendaRepository, 
+    public CriarVendaCommandHandler(IVendaRepository vendaRepository,
         IReservaRepository reservaRepository,
         IApartamentoRepository apartamentoRepository,
-        IUnitOfWork unitOfWork, 
+        IUnitOfWork unitOfWork,
         ILogger<CriarVendaCommandHandler> logger)
     {
         _vendaRepository = vendaRepository;
@@ -28,27 +30,28 @@ public class CriarVendaCommandHandler : HandlerBase<CriarVendaCommand>
         _logger = logger;
     }
 
-    public override async Task<Result> Handle(CriarVendaCommand request, CancellationToken cancellationToken)
+    public override async Task<Result> Handle(CriarVendaCommand command, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Processando venda a partir da ReservaId={ReservaId}", request.ReservaId);
+        _logger.LogInformation("Processando venda a partir da ReservaId={ReservaId}", command.ReservaId);
 
-        var reserva = await _reservaRepository.FindAsync(request.ReservaId);
-        if (reserva == null)
+        var reserva = await _reservaRepository.FindAsync(command.ReservaId);
+        if (reserva is null)
         {
-            _logger.LogWarning("Tentativa de finalizar venda falhou: ReservaId={ReservaId} não encontrada", request.ReservaId);
-            throw new Exception("Reserva não encontrada");
+            Result.AddError(ErrorCatalog.Reserva.IdNaoEncontrado, StatusCodes.Status404NotFound);
+
+            return Result;
         }
 
         var venda = new Venda
         {
             ClienteId = reserva.ClienteId,
             ApartamentoId = reserva.ApartamentoId,
-            Valor = request.Valor
+            Valor = command.Valor
         };
         await _vendaRepository.AddAsync(venda);
-        
+
         var apartamento = await _apartamentoRepository.FindAsync(reserva.ApartamentoId);
-        if (apartamento != null)
+        if (apartamento is not null)
         {
             apartamento.VenderApartamento();
             await _apartamentoRepository.UpdateAsync(apartamento);

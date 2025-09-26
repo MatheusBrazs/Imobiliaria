@@ -2,8 +2,9 @@
 using Imobiliaria.API.Base.Presenters;
 using Imobiliaria.API.Extensions;
 using Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
-using Imobiliaria.Application.Apartamentos.V1.Queries;
 using Imobiliaria.Application.Reservas.V1.Commands.Criar;
+using Imobiliaria.Application.Reservas.V1.Commands.Deletar;
+using Imobiliaria.Application.Reservas.V1.Queries;
 using Imobiliaria.Domain.Base;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -55,7 +56,7 @@ public class ReservasController : ControllerBase
     /// <param name="numeroPagina"> Número da página</param>
     /// <param name="tamanhoPagina"> Tamanho da página</param>
     /// <returns></returns>
-    /// <response code="200">Lista apartamentos</response>
+    /// <response code="200">Lista reservas</response>
     /// <response code="401">Não autorizado</response>
     /// <response code="500">Internal Server Errror</response>
     [HttpGet]

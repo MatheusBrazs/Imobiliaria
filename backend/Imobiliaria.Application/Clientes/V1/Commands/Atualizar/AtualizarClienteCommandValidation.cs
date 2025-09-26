@@ -2,7 +2,7 @@ using FluentValidation;
 using Imobiliaria.Application.Base.Error;
 using Imobiliaria.Application.Base.Extension;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands.Atualizar;
+namespace Imobiliaria.Application.Clientes.V1.Commands.Atualizar;
 
 public class AtualizarClienteCommandValidation : AbstractValidator<AtualizarClienteCommand>
 {

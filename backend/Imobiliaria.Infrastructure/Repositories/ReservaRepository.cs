@@ -27,7 +27,7 @@ namespace Imobiliaria.Infrastructure.Repositories
 
             //Pagination and result
             var values = await queryableValue
-                .OrderBy(x => x.Cliente.Nome)
+                .OrderBy(x => x.Timestamp)
                 .Skip(paginate.GetSkip())
                 .Take(paginate.TamanhoPagina)
                 .ToListAsync();

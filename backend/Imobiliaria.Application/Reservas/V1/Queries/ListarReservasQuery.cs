@@ -1,6 +1,6 @@
 ﻿using Imobiliaria.Application.Base;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Queries;
+namespace Imobiliaria.Application.Reservas.V1.Queries;
 
 public class ListarReservasQuery : QueryBase<ListarReservasQuery>
 {

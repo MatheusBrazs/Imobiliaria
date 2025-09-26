@@ -3,7 +3,7 @@ using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Reservas;
 using System.Linq.Expressions;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Queries;
+namespace Imobiliaria.Application.Reservas.V1.Queries;
 
 public class ListarReservasQueryHandler : HandlerBase<ListarReservasQuery>
 {

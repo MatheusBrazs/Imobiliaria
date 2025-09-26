@@ -1,6 +1,6 @@
 ﻿using Imobiliaria.Application.Base;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
+namespace Imobiliaria.Application.Clientes.V1.Commands.Deletar;
 
 public class DeletarClienteCommand : CommandBase<DeletarClienteCommand>
 {

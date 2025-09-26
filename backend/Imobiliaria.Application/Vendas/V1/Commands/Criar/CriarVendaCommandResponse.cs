@@ -1,4 +1,4 @@
-﻿namespace Imobiliaria.Application.Vendas.V1.Commands
+﻿namespace Imobiliaria.Application.Vendas.V1.Commands.Criar
 {
     public class CriarVendaCommandResponse
     {
