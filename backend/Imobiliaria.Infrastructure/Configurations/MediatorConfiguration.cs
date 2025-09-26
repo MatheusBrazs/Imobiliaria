@@ -10,7 +10,6 @@ namespace Imobiliaria.Infrastructure.Configurations;
 [ExcludeFromCodeCoverage]
 public static class MediatorConfiguration
 {
-
     private const string APPLICATION_NAMESPACE = "Imobiliaria.Application";
 
     public static IServiceCollection ConfigureMediatr(this IServiceCollection services)
