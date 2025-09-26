@@ -1,6 +1,6 @@
 ﻿using Imobiliaria.Application.Base;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands;
+namespace Imobiliaria.Application.Apartamentos.V1.Commands.Atualizar;
 
 public class AtualizarApartamentoCommand : CommandBase<AtualizarApartamentoCommand>
 {

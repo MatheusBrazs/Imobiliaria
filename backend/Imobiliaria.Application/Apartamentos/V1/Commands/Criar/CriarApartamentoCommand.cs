@@ -1,6 +1,6 @@
 ﻿using Imobiliaria.Application.Base;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands;
+namespace Imobiliaria.Application.Apartamentos.V1.Commands.Criar;
 
 public class CriarApartamentoCommand : CommandBase<CriarApartamentoCommand>
 {

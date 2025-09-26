@@ -1,9 +1,11 @@
 ﻿using Imobiliaria.Application.Base;
+using Imobiliaria.Application.Base.Error;
 using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Clientes;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Imobiliaria.Application.Clientes.V1.Commands;
+namespace Imobiliaria.Application.Clientes.V1.Commands.Criar;
 
 public class CriarClienteCommandHandler : HandlerBase<CriarClienteCommand>
 {
@@ -18,11 +20,19 @@ public class CriarClienteCommandHandler : HandlerBase<CriarClienteCommand>
         _logger = logger;
     }
 
-    public override async Task<Result> Handle(CriarClienteCommand request, CancellationToken cancellationToken)
+    public override async Task<Result> Handle(CriarClienteCommand command, CancellationToken cancellationToken)
     {
-        _logger.LogInformation("Criando cliente {@Cliente}", request);
+        _logger.LogInformation("Criando cliente {@Cliente}", command);
 
-        var cliente = new Cliente { Nome = request.Nome, Email = request.Email };
+        var clienteExiste = await _clienteRepository.IsCpflDuplicate(command.Cpf);
+        if (clienteExiste)
+        {
+            Result.AddError(ErrorCatalog.Cliente.CpfJaCadastrado, StatusCodes.Status400BadRequest);
+
+            return Result;
+        }
+
+        var cliente = new Cliente(command.Nome, command.Email, command.Cpf);
         await _clienteRepository.AddAsync(cliente);
         await _unitOfWork.SaveAsync();
 

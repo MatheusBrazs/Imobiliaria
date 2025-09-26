@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
-namespace Imobiliaria.API.Controllers.Vendas.V1;
+namespace Imobiliaria.API.Controllers.Reservas.V1;
 
 [ApiConventionType(typeof(DefaultApiConventions))]
 [ApiController]

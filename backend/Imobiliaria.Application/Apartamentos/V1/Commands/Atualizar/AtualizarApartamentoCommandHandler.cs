@@ -5,7 +5,7 @@ using Imobiliaria.Domain.Entities.Apartamentos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands;
+namespace Imobiliaria.Application.Apartamentos.V1.Commands.Atualizar;
 
 public class AtualizarApartamentoCommandHandler : HandlerBase<AtualizarApartamentoCommand>
 {

@@ -7,7 +7,7 @@ namespace Imobiliaria.Domain.Entities.Apartamentos;
 public class Apartamento : EntityBase<Apartamento>
 {
     public int Numero { get; private set; }
-    public string Bloco { get; private set; } = string.Empty;
+    public string Bloco { get; private set; }
     public StatusApartamento Status { get; private set; } = StatusApartamento.Disponivel;
 
     public ICollection<Reserva> Reservas { get; } = new List<Reserva>();

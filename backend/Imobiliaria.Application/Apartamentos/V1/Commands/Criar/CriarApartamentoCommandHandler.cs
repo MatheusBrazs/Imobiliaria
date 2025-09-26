@@ -3,7 +3,7 @@ using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Apartamentos;
 using Microsoft.Extensions.Logging;
 
-namespace Imobiliaria.Application.Apartamentos.V1.Commands;
+namespace Imobiliaria.Application.Apartamentos.V1.Commands.Criar;
 
 public class CriarApartamentoCommandHandler : HandlerBase<CriarApartamentoCommand>
 {

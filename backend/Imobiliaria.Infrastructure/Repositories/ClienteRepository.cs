@@ -10,9 +10,9 @@ namespace Imobiliaria.Infrastructure.Repositories
     {
         public ClienteRepository(ApplicationDbContext context) : base(context) { }
 
-        public async Task<bool> IsEmailDuplicate(string email)
+        public async Task<bool> IsCpflDuplicate(string cpf)
         {
-            return await GetDbSetQuery().AnyAsync(c => c.Email == email);
+            return await GetDbSetQuery().AnyAsync(c => c.Cpf == cpf);
         }
 
         public async Task<Paginacao<Cliente>> GetClientePaginated(IEnumerable<Expression<Func<Cliente, bool>>> predicates,

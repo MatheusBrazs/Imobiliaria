@@ -14,15 +14,15 @@ public class ListarApartamentosQueryHandler : HandlerBase<ListarApartamentosQuer
         _apartamentoRepository = apartamentoRepository;
     }
 
-    public override async Task<Result> Handle(ListarApartamentosQuery request, CancellationToken cancellationToken)
+    public override async Task<Result> Handle(ListarApartamentosQuery query, CancellationToken cancellationToken)
     {
         var requestPaginated = new Paginacao<Apartamento>()
         {
-            TamanhoPagina = request.TamanhoPagina,
-            NumeroPagina = request.NumeroPagina
+            TamanhoPagina = query.TamanhoPagina,
+            NumeroPagina = query.NumeroPagina
         };
 
-        var apartamentos = await _apartamentoRepository.GetApartamentoPaginated(EvaluateConditions(request), requestPaginated);
+        var apartamentos = await _apartamentoRepository.GetApartamentoPaginated(EvaluateConditions(query), requestPaginated);
 
         Result.Data = new Paginacao<ListarApartamentosQueryResponse>(apartamentos.TamanhoPagina,
             apartamentos.NumeroPagina,

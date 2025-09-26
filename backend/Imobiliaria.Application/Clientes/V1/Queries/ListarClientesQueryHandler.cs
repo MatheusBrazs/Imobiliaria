@@ -14,15 +14,15 @@ public class ListarClientesQueryHandler : HandlerBase<ListarClientesQuery>
         _clienteRepository = clienteRepository;
     }
 
-    public override async Task<Result> Handle(ListarClientesQuery request, CancellationToken cancellationToken)
+    public override async Task<Result> Handle(ListarClientesQuery query, CancellationToken cancellationToken)
     {
         var requestPaginated = new Paginacao<Cliente>()
         {
-            TamanhoPagina = request.TamanhoPagina,
-            NumeroPagina = request.NumeroPagina
+            TamanhoPagina = query.TamanhoPagina,
+            NumeroPagina = query.NumeroPagina
         };
 
-        var clientes = await _clienteRepository.GetClientePaginated(EvaluateConditions(request), requestPaginated);
+        var clientes = await _clienteRepository.GetClientePaginated(EvaluateConditions(query), requestPaginated);
 
         Result.Data = new Paginacao<ListarClientesQueryResponse>(clientes.TamanhoPagina,
             clientes.NumeroPagina,
@@ -41,8 +41,8 @@ public class ListarClientesQueryHandler : HandlerBase<ListarClientesQuery>
     {
         var predicates = new List<Expression<Func<Cliente, bool>>>();
 
-        if (!string.IsNullOrEmpty(request.Nome))
-            predicates.Add(x => request.Nome == x.Nome);
+        if (!string.IsNullOrEmpty(request.Cpf))
+            predicates.Add(x => request.Cpf == x.Cpf);
 
         if (!string.IsNullOrEmpty(request.Email))
             predicates.Add(x => request.Email == x.Email);

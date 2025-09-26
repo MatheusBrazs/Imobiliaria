@@ -1,4 +1,4 @@
-﻿namespace Imobiliaria.Application.Clientes.V1.Commands
+﻿namespace Imobiliaria.Application.Clientes.V1.Commands.Criar
 {
     public class CriarClienteCommandResponse
     {

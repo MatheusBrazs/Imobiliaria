@@ -6,9 +6,22 @@ namespace Imobiliaria.Domain.Entities.Clientes;
 
 public class Cliente : EntityBase<Cliente>
 {
-    public string Nome { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string Cpf { get; set; } = string.Empty;
+    public string Nome { get; private set; }
+    public string Email { get; private set; }
+    public string Cpf { get; private set; }
+
+    public Cliente(string nome, string email, string cpf)
+    {
+        Nome = nome;
+        Email = email;
+        Cpf = cpf;
+    }
+
+    public void AtualizarCliente(string nome, string email)
+    {
+        Nome = nome;
+        Email = email;
+    }
 
     public ICollection<Reserva> Reservas { get; set; } = new List<Reserva>();
     public ICollection<Venda> Vendas { get; set; } = new List<Venda>();

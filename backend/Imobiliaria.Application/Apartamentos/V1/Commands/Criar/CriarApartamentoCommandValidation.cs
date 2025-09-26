@@ -1,9 +1,8 @@
 using FluentValidation;
-using Imobiliaria.Application.Apartamentos.V1.Commands;
 using Imobiliaria.Application.Base.Error;
 using Imobiliaria.Application.Base.Extension;
 
-namespace Template.Application.Value.V1.Commands.Create;
+namespace Imobiliaria.Application.Apartamentos.V1.Commands.Criar;
 
 public class CriarApartamentoCommandValidation : AbstractValidator<CriarApartamentoCommand>
 {
@@ -15,10 +14,11 @@ public class CriarApartamentoCommandValidation : AbstractValidator<CriarApartame
 
         RuleFor(r => r.Numero)
             .NotEmpty()
-            .WithErrorCatalog(ErrorCatalog.Apartamento.NumeroIsNullOrEmpty);
+            .WithErrorCatalog(ErrorCatalog.Apartamento.NumeroInvalido);
 
         RuleFor(r => r.Bloco)
             .NotEmpty()
-            .WithErrorCatalog(ErrorCatalog.Apartamento.BlocoIsNullOrEmpty);
+            .MaximumLength(10)
+            .WithErrorCatalog(ErrorCatalog.Apartamento.BlocoInvalido);
     }
 }

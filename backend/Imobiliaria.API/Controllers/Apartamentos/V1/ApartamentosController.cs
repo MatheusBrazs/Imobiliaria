@@ -1,7 +1,9 @@
 ﻿using Asp.Versioning;
 using Imobiliaria.API.Base.Presenters;
 using Imobiliaria.API.Extensions;
-using Imobiliaria.Application.Apartamentos.V1.Commands;
+using Imobiliaria.Application.Apartamentos.V1.Commands.Atualizar;
+using Imobiliaria.Application.Apartamentos.V1.Commands.Criar;
+using Imobiliaria.Application.Apartamentos.V1.Commands.Deletar;
 using Imobiliaria.Application.Apartamentos.V1.Queries;
 using Imobiliaria.Domain.Base;
 using Imobiliaria.Domain.Entities.Apartamentos;
@@ -99,8 +101,7 @@ public class ApartamentosController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id, [FromBody] ApartamentoRequest request)
     {
-        var command = new AtualizarApartamentoCommand(id, request.Numero, request.Bloco);
-        var result = await _mediator.Send(command);
+        var result = await _mediator.Send(new AtualizarApartamentoCommand(id, request.Numero, request.Bloco));
         var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
 
         return response;
@@ -122,8 +123,7 @@ public class ApartamentosController : ControllerBase
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> UpdateValueV1Async([FromRoute] Guid id)
     {
-        var command = new DeletarApartamentoCommand(id);
-        var result = await _mediator.Send(command);
+        var result = await _mediator.Send(new DeletarApartamentoCommand(id));
         var response = ApiResponseFactory.Cast(result, HttpStatusCode.NoContent);
 
         return response;

@@ -24,11 +24,50 @@ public static class ErrorCatalog
 
         #region Command
 
-        public static ErrorCatalogEntry NumeroIsNullOrEmpty =>
-            ("APARTAMENTO-COMMAND-01", "[numero] obrigatório");
+        public static ErrorCatalogEntry IdInvalido =>
+            ("APARTAMENTO-COMMAND-01", "[id] inválido");
 
-        public static ErrorCatalogEntry BlocoIsNullOrEmpty =>
-            ("APARTAMENTO-COMMAND-02", "[bloco] obrigatório");
+        public static ErrorCatalogEntry NumeroInvalido =>
+            ("APARTAMENTO-COMMAND-02", "[numero] inválido");
+
+        public static ErrorCatalogEntry BlocoInvalido =>
+            ("APARTAMENTO-COMMAND-03", "[bloco] inválido");
+
+        #endregion Command
+    }
+
+    public static class Cliente
+    {
+        #region Base
+
+        public static ErrorCatalogEntry RequestInvalida =>
+            ("CLIENTE-BASE-01", "Request inválida");
+
+        #endregion Base
+
+        #region Obter
+
+        public static ErrorCatalogEntry IdNaoEncontrado =>
+            ("CLIENTE-OBTER-01", "[id] não encontrado");
+
+        #endregion Obter
+
+        #region Command
+
+        public static ErrorCatalogEntry IdInvalido =>
+            ("CLIENTE-COMMAND-01", "[id] inválido");
+
+        public static ErrorCatalogEntry NomeInvalido =>
+            ("CLIENTE-COMMAND-02", "[nome] inválido");
+
+        public static ErrorCatalogEntry EmailInvalido =>
+            ("CLIENTE-COMMAND-03", "[email] inválido");
+
+        public static ErrorCatalogEntry CpfInvalido =>
+            ("CLIENTE-COMMAND-04", "[cpf] inválido");
+
+        public static ErrorCatalogEntry CpfJaCadastrado =>
+            ("CLIENTE-COMMAND-05", "[cpf] já cadastrado");
 
         #endregion Command
     }
