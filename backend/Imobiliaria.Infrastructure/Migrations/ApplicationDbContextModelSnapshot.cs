@@ -37,9 +37,7 @@ namespace Imobiliaria.Infrastructure.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("nvarchar(max)")
-                        .HasDefaultValue("Disponivel");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -48,21 +46,21 @@ namespace Imobiliaria.Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = new Guid("f1277ac1-9b4b-416c-9a5a-d180365b4972"),
+                            Id = new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
                             Bloco = "A",
                             Numero = 101,
                             Status = "Disponivel"
                         },
                         new
                         {
-                            Id = new Guid("1447a8bb-ea92-4c90-832b-75a6a879c7e2"),
+                            Id = new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
                             Bloco = "A",
                             Numero = 202,
                             Status = "Reservado"
                         },
                         new
                         {
-                            Id = new Guid("7f4d1d4a-bf06-4440-ab3f-b05ddec82bca"),
+                            Id = new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
                             Bloco = "B",
                             Numero = 301,
                             Status = "Vendido"
@@ -106,9 +104,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("DataReserva")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValue(new DateTime(2025, 9, 25, 18, 53, 22, 988, DateTimeKind.Local).AddTicks(3999));
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -131,9 +127,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("DataVenda")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValue(new DateTime(2025, 9, 25, 18, 53, 23, 4, DateTimeKind.Local).AddTicks(2147));
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("Valor")
                         .HasColumnType("decimal(18,2)");

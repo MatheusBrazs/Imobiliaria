@@ -13,6 +13,7 @@ public static class ServicesConfiguration
         var environment = builder.Environment;
         var configuration = builder.Configuration;
 
+        _ = services.ConfigureAuthentication(configuration);
         _ = services.ConfigureMvcServices();
         _ = services.ConfigureMiddlewares();
         _ = services.ConfigureSwagger();
@@ -23,7 +24,6 @@ public static class ServicesConfiguration
         _ = services.ConfigureMediatr();
         _ = services.ConfigureDatabases(configuration);
         _ = services.ConfigureApiDependecies();
-        _ = services.ConfigureAuthentication();
 
         return builder;
     }
@@ -34,8 +34,6 @@ public static class ServicesConfiguration
         app.ConfigureMvc();
         app.ConfigureHealthCheck();
         app.ConfigureSwagger();
-        app.UseAuthentication();
-        app.UseAuthorization();
         app.RunMigrations();
 
         return app;

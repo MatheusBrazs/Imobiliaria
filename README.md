@@ -58,7 +58,7 @@ Serviços expostos:
 1. **Login:**
 
    ```http
-   POST /api/auth/login
+   POST /api/v1/auth/login
    Content-Type: application/json
 
    {

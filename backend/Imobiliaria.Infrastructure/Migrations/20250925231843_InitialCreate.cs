@@ -20,7 +20,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Numero = table.Column<int>(type: "int", nullable: false),
                     Bloco = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
-                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false, defaultValue: "Disponivel")
+                    Status = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -48,7 +48,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ClienteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ApartamentoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DataReserva = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 9, 25, 18, 53, 22, 988, DateTimeKind.Local).AddTicks(3999))
+                    DataReserva = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -74,7 +74,7 @@ namespace Imobiliaria.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ClienteId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ApartamentoId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    DataVenda = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValue: new DateTime(2025, 9, 25, 18, 53, 23, 4, DateTimeKind.Local).AddTicks(2147)),
+                    DataVenda = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Valor = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
                 },
                 constraints: table =>
@@ -99,9 +99,9 @@ namespace Imobiliaria.Infrastructure.Migrations
                 columns: new[] { "Id", "Bloco", "Numero", "Status" },
                 values: new object[,]
                 {
-                    { new Guid("1447a8bb-ea92-4c90-832b-75a6a879c7e2"), "A", 202, "Reservado" },
-                    { new Guid("7f4d1d4a-bf06-4440-ab3f-b05ddec82bca"), "B", 301, "Vendido" },
-                    { new Guid("f1277ac1-9b4b-416c-9a5a-d180365b4972"), "A", 101, "Disponivel" }
+                    { new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"), "A", 101, "Disponivel" },
+                    { new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"), "A", 202, "Reservado" },
+                    { new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"), "B", 301, "Vendido" }
                 });
 
             migrationBuilder.CreateIndex(

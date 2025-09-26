@@ -12,7 +12,6 @@ public static class MvcConfiguration
     public static IServiceCollection ConfigureMvcServices(this IServiceCollection services)
     {
         services.AddRouting(options => options.LowercaseUrls = true);
-        services.AddControllers();
         services.Configure<JsonOptions>(options => options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.Never);
         services.AddControllers()
                 .AddJsonOptions(options =>
@@ -25,6 +24,8 @@ public static class MvcConfiguration
     {
         app.UseHttpsRedirection();
         app.UseRouting();
+        app.UseAuthentication();
+        app.UseAuthorization();
         app.UseEndpoints(endpoints => endpoints.MapControllers());
 
         return app;

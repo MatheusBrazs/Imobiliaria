@@ -34,13 +34,38 @@ public static class SwaggerConfiguration
         {
             options.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Minha API Versionada",
-                Description = "Descrição da minha API",
+                Title = "Imobiliaria API",
+                Description = "Imobiliária – Sistema de Gestão de Clientes, Apartamentos, Reservas e Vendas",
                 Version = "v1",
                 Contact = new OpenApiContact
                 {
-                    Name = "Seu Nome",
+                    Name = "Matheus Braz",
                     Email = "seuemail@exemplo.com"
+                }
+            });
+
+            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Type = SecuritySchemeType.ApiKey,
+                Scheme = "Bearer",
+                BearerFormat = "JWT",
+                In = ParameterLocation.Header,
+                Description = "Digite: Bearer {seu token}"
+            });
+
+            options.AddSecurityRequirement(new OpenApiSecurityRequirement
+            {
+                {
+                    new OpenApiSecurityScheme
+                    {
+                        Reference = new OpenApiReference
+                        {
+                            Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                            Id = "Bearer"
+                        }
+                    },
+                    new string[] {}
                 }
             });
 

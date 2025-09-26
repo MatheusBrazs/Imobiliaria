@@ -64,29 +64,28 @@ public class ApplicationDbContext : DbContext
             entity.Property(a => a.Status)
                 .HasConversion(
                     v => v.ToString(),
-                    v => (StatusApartamento)Enum.Parse(typeof(StatusApartamento), v))
-                .HasDefaultValue(StatusApartamento.Disponivel);
+                    v => (StatusApartamento)Enum.Parse(typeof(StatusApartamento), v));
         });
 
         // Seed inicial de Apartamentos
         modelBuilder.Entity<Apartamento>().HasData(
             new Apartamento
             {
-                Id = Guid.NewGuid(),
+                Id = new Guid("3d8a0b6b-2a6d-4d1e-8d8a-1f7c19e4e201"),
                 Numero = 101,
                 Bloco = "A",
                 Status = StatusApartamento.Disponivel
             },
             new Apartamento
             {
-                Id = Guid.NewGuid(),
+                Id = new Guid("b47f0a34-0ef1-4a64-9b13-52a9f37e3a5c"),
                 Numero = 202,
                 Bloco = "A",
                 Status = StatusApartamento.Reservado
             },
             new Apartamento
             {
-                Id = Guid.NewGuid(),
+                Id = new Guid("e6b39c5f-89d5-49c7-a021-43ff6d7f0f42"),
                 Numero = 301,
                 Bloco = "B",
                 Status = StatusApartamento.Vendido
@@ -104,9 +103,6 @@ public class ApplicationDbContext : DbContext
             entity.Property(e => e.Id)
                 .IsRequired()
                 .ValueGeneratedNever();
-
-            entity.Property(e => e.DataReserva)
-                .HasDefaultValue(DateTime.Now);
 
             entity.HasOne(r => r.Cliente)
                 .WithMany(c => c.Reservas)
@@ -131,9 +127,6 @@ public class ApplicationDbContext : DbContext
             entity.Property(v => v.Valor)
                 .IsRequired()
                 .HasColumnType("decimal(18,2)");
-
-            entity.Property(e => e.DataVenda)
-                .HasDefaultValue(DateTime.Now);
 
             entity.HasOne(v => v.Cliente)
                 .WithMany(c => c.Vendas)

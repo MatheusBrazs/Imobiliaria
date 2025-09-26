@@ -9,11 +9,11 @@ COPY . .
 RUN dotnet restore Imobiliaria.sln
 
 # Compilar
-RUN dotnet publish Imobiliaria.Api/Imobiliaria.Api.csproj -c Release -o /app
+RUN dotnet publish Imobiliaria.API/Imobiliaria.API.csproj -c Release -o /app
 
 # Etapa final - runtime
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
 WORKDIR /app
 COPY --from=build /app .
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "Imobiliaria.Api.dll"]
+ENTRYPOINT ["dotnet", "Imobiliaria.API.dll"]

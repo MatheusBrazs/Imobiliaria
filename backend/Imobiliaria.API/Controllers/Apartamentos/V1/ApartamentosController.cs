@@ -35,14 +35,16 @@ public class ApartamentosController : ControllerBase
     /// <returns></returns>
     /// <response code="201">Apartamento criado</response>
     /// <response code="400">Bad Request</response>
+    /// <response code="401">Não autorizado</response>
     /// <response code="500">Internal Server Errror</response>
     [HttpPost]
     [ProducesResponseType(typeof(CriarApartamentoCommandResponse), (int)HttpStatusCode.Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.BadRequest)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
-    public async Task<IActionResult> Criar([FromBody] CriarApartamentoCommand command)
+    public async Task<IActionResult> Criar([FromBody] CriarApartamentoRequest request)
     {
-        var result = await _mediator.Send(command);
+        var result = await _mediator.Send(new CriarApartamentoCommand(request.Numero, request.Bloco));
         return ApiResponseFactory.Cast(result, HttpStatusCode.Created);
     }
 
@@ -56,9 +58,11 @@ public class ApartamentosController : ControllerBase
     /// <param name="tamanhoPagina"> Tamanho da página</param>
     /// <returns></returns>
     /// <response code="200">Lista apartamentos</response>
+    /// <response code="401">Não autorizado</response>
     /// <response code="500">Internal Server Errror</response>
     [HttpGet]
-    [ProducesResponseType(typeof(ListarApartamentosQuery), (int)HttpStatusCode.OK)]
+    [ProducesResponseType(typeof(ListarApartamentosQueryResponse), (int)HttpStatusCode.OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), (int)HttpStatusCode.Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), (int)HttpStatusCode.InternalServerError)]
     public async Task<IActionResult> Listar([FromQuery] int? numero,
         [FromQuery] string bloco,
@@ -79,3 +83,5 @@ public class ApartamentosController : ControllerBase
         return response;
     }
 }
+
+public record CriarApartamentoRequest(int Numero, string Bloco);

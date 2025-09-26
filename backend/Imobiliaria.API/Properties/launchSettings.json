@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "Template.API": {
+    "Imobiliaria.API": {
       "commandName": "Project",
       "launchBrowser": true,
       "launchUrl": "docs",
